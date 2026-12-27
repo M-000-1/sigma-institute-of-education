@@ -3,76 +3,162 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const canvas = document.querySelector('#campus3d');
 if (canvas) {
   const scene = new THREE.Scene();
-  scene.background = null;
-  scene.fog = new THREE.FogExp2(0x0a2850, 0.035);
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(10, 8, 14);
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  scene.background = new THREE.Color(0x172c55);
+  scene.fog = new THREE.FogExp2(0x293b60, 0.012);
+
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 180);
+  camera.position.set(15, 11, 20);
+
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:false, antialias:true, powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMappingExposure = 1.18;
 
-  scene.add(new THREE.HemisphereLight(0xa9d7ff, 0x17213c, 2.1));
-  const sun = new THREE.DirectionalLight(0xffd995, 3.2);
-  sun.position.set(-7, 12, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024,1024); scene.add(sun);
-  const fill = new THREE.PointLight(0x4b9fff, 30, 30); fill.position.set(7,5,-5); scene.add(fill);
+  // Cinematic dusk sky, warm sunset and cool architectural fill.
+  scene.add(new THREE.HemisphereLight(0xb8d9ff, 0x17213a, 1.65));
+  const sun = new THREE.DirectionalLight(0xffc987, 4.1);
+  sun.position.set(-13, 18, 9);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1536,1536);
+  sun.shadow.camera.left = -22; sun.shadow.camera.right = 22;
+  sun.shadow.camera.top = 22; sun.shadow.camera.bottom = -22;
+  sun.shadow.bias = -0.00025;
+  scene.add(sun);
+  const blueFill = new THREE.PointLight(0x4c9fff, 38, 45);
+  blueFill.position.set(12,8,-10); scene.add(blueFill);
+  const warmRim = new THREE.PointLight(0xffa45d, 24, 38);
+  warmRim.position.set(-12,5,-4); scene.add(warmRim);
 
-  const mat = (color, metalness=0.1, roughness=0.55) => new THREE.MeshStandardMaterial({color,metalness,roughness});
-  const navy=mat(0x123d72,0.35,0.32), blue=mat(0x28649b,0.25,0.34), pale=mat(0xc8d9e9,0.15,0.3), gold=mat(0xe8bd65,0.65,0.28), glass=new THREE.MeshStandardMaterial({color:0x75c8ff,metalness:0.6,roughness:0.15,emissive:0x123b60,emissiveIntensity:.45}), groundMat=mat(0x183b4b,0.1,.9);
+  const material = (color, metalness=0.1, roughness=0.55, extra={}) =>
+    new THREE.MeshStandardMaterial({color,metalness,roughness,...extra});
+  const navy = material(0x102d55,.35,.34);
+  const blue = material(0x1c5285,.28,.3);
+  const stone = material(0xd5d9dc,.12,.72);
+  const gold = material(0xe9b95f,.72,.24);
+  const glass = material(0x6bbce5,.72,.14,{emissive:0x17466b,emissiveIntensity:.5});
+  const darkGlass = material(0x153c61,.65,.2,{emissive:0x0a2948,emissiveIntensity:.25});
+  const groundMat = material(0x263b4c,.08,.92);
+
   const campus = new THREE.Group(); scene.add(campus);
-  const box=(w,h,d,material,x,y,z,parent=campus)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
-  box(19,.35,13,groundMat,0,-.25,0);
-  box(15,.12,9,mat(0x243e55),0,-.04,0);
-  // Main academic building
-  box(8,3.3,3.1,navy,0,1.65,-1.7);
-  box(8.5,.22,3.45,gold,0,3.35,-1.7);
-  box(8.8,.18,3.7,pale,0,3.52,-1.7);
-  // Central entrance block and pediment
-  box(2.5,4.2,3.5,blue,0,2.1,.25);
-  const roof=new THREE.Mesh(new THREE.ConeGeometry(2.1,.9,4),gold);roof.rotation.y=Math.PI/4;roof.position.set(0,4.65,.2);roof.castShadow=true;campus.add(roof);
-  box(1.1,2.2,.12,gold,0,1.1,2.06);
-  // Wings and roof details
-  for(let side of [-1,1]){
-    box(3.2,1.1,3.25,blue,side*5.55,.55,-1.7);
-    box(3.4,.16,3.45,gold,side*5.55,1.15,-1.7);
-    for(let floor=0;floor<2;floor++){
-      for(let col=0;col<4;col++){
-        const x=side*5.55+(col-1.5)*.72;
-        box(.42,.72,.08,glass,x,0.65+floor*1.18,-.03);
-        box(.48,.07,.1,gold,x,.28+floor*1.18,-.01);
+  const box = (w,h,d,mat,x,y,z,parent=campus) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    mesh.position.set(x,y,z); mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
+  };
+  const sphere = (r,mat,x,y,z,parent=campus) => {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(r,20,14),mat);
+    mesh.position.set(x,y,z); parent.add(mesh); return mesh;
+  };
+
+  // Wide landscaped campus plinth and a curved-looking arrival forecourt.
+  box(36,.55,27,groundMat,0,-.48,0);
+  box(31,.12,23,material(0x355365,.05,.95),0,-.12,0);
+  box(5,.07,13,material(0xb5b5a9,.05,.9),0,-.025,7.2);
+  box(13,.08,3.3,material(0x8b9da6,.05,.85),0,-.01,3.7);
+
+  // Main academic building: central glass atrium and two stepped wings.
+  box(10.5,5.2,4.1,navy,0,2.55,-2.7);
+  box(11,.24,4.55,gold,0,5.2,-2.7);
+  box(4.3,7.2,4.6,blue,0,3.6,-.15);
+  box(4.55,.25,4.85,gold,0,7.25,-.15);
+  box(3.45,5.9,.16,glass,0,3.9,2.18);
+  box(1.15,2.7,.18,gold,0,1.4,2.29);
+  // Tall atrium mullions.
+  for(let x=-1.55;x<=1.56;x+=.78) box(.055,5.65,.12,gold,x,3.9,2.31);
+  for(let y=1.35;y<=6.25;y+=1.2) box(3.5,.055,.12,gold,0,y,2.31);
+
+  // Side wings, repeated windows and illuminated floors.
+  for(const side of [-1,1]){
+    box(5.2,3.8,4.1,blue,side*7.75,1.9,-2.8);
+    box(5.45,.22,4.35,gold,side*7.75,3.85,-2.8);
+    for(let floor=0;floor<3;floor++){
+      for(let col=0;col<5;col++){
+        const x=side*7.75+(col-2)*.91;
+        box(.61,.82,.1,(floor+col)%3===0?glass:darkGlass,x,.72+floor*1.05,-.68);
+        box(.68,.07,.12,gold,x,.29+floor*1.05,-.61);
       }
     }
   }
-  // Front windows, columns and sign
-  for(let floor=0;floor<3;floor++){
-    for(let col=0;col<9;col++){
-      const x=-3.5+col*.875;
-      box(.55,.68,.08,glass,x,.75+floor*.88,-.1);
-      box(.61,.06,.1,gold,x,.39+floor*.88,-.06);
-    }
+
+  // Roofline details, entrance stairs and pillars.
+  for(let i=0;i<7;i++) box(2.9-i*.3,.13,.48,stone,0,.12+i*.12,3.0+i*.28);
+  for(const x of [-1.55,1.55]){
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(.14,.18,3.2,16),stone);
+    pillar.position.set(x,1.65,2.42); pillar.castShadow=true; campus.add(pillar);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.16,16),gold);
+    cap.position.set(x,3.25,2.42); campus.add(cap);
   }
-  for(let x of [-1.1,1.1]){const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,2.6,12),pale);pillar.position.set(x,1.3,2.1);pillar.castShadow=true;campus.add(pillar);}
-  // Courtyard path
-  box(2.2,.08,6,mat(0x9aabb9),0,-.02,5.0);
-  // Trees
-  const trunkMat=mat(0x765239), leafMat=mat(0x287b68);
-  for(const [x,z,s] of [[-7,3,1],[-8,-3,.85],[7,3,1],[8,-3,.85],[-4,5,.8],[4,5,.8]]){
-    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12*s,.18*s,1.2*s,8),trunkMat);trunk.position.set(x,.55*s,z);trunk.castShadow=true;campus.add(trunk);
-    const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.78*s,1),leafMat);crown.position.set(x,1.45*s,z);crown.castShadow=true;campus.add(crown);
+
+  // Two smaller campus buildings in the distance add scale and depth.
+  for(const side of [-1,1]){
+    box(5.4,2.7,3.7,navy,side*12.3,1.35,-8.1);
+    box(5.6,.18,3.9,gold,side*12.3,2.78,-8.1);
+    for(let c=0;c<5;c++) box(.58,1.35,.09,glass,side*12.3+(c-2)*.9,1.45,-6.18);
   }
-  // Decorative lamps
-  for(const x of [-3.3,3.3]){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,1.5,8),gold);pole.position.set(x,.75,3.4);campus.add(pole);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.13,12,12),new THREE.MeshBasicMaterial({color:0xffdf9a}));lamp.position.set(x,1.55,3.4);campus.add(lamp);}
-  // Floating gold particles
-  const particles=new THREE.Group();scene.add(particles);
-  for(let i=0;i<38;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.025,8,8),new THREE.MeshBasicMaterial({color:0xf2ce83,transparent:true,opacity:.65}));p.position.set((Math.random()-.5)*18,Math.random()*7-1,(Math.random()-.5)*12);particles.add(p);}
-  const resize=()=>{const w=canvas.clientWidth||600,h=canvas.clientHeight||400;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
-  new ResizeObserver(resize).observe(canvas);resize();
-  let pointerX=0, pointerY=0;
-  canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointerX=((e.clientX-r.left)/r.width-.5)*.35;pointerY=((e.clientY-r.top)/r.height-.5)*.18;});
+
+  // Distant layered hills against the sunset.
+  const hillMat1 = material(0x344d70,.02,.98);
+  const hillMat2 = material(0x233d60,.02,.98);
+  for(let i=0;i<9;i++){
+    const hill = new THREE.Mesh(new THREE.ConeGeometry(5.5+i%3,5+i%2,7),i%2?hillMat1:hillMat2);
+    hill.position.set(-25+i*6.2,-.1,-19-(i%3)*2); hill.scale.z=.55; hill.receiveShadow=true; scene.add(hill);
+  }
+  // Sunset disc and soft atmospheric glow.
+  const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(2.15,32,24),new THREE.MeshBasicMaterial({color:0xffc27a}));
+  sunDisc.position.set(-15,10,-27); scene.add(sunDisc);
+
+  // Landscaped trees, shrubs and glowing path lights.
+  const trunkMat=material(0x63432f), leafMat=material(0x28765f,.05,.85);
+  for(const [x,z,s] of [[-15,4,1.1],[-12,8,.85],[-9,7,.8],[-5,9,.9],[5,9,.9],[9,7,.8],[12,8,.9],[15,4,1.1],[-15,-5,.8],[15,-5,.8]]){
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13*s,.2*s,1.6*s,9),trunkMat);
+    trunk.position.set(x,.75*s,z); trunk.castShadow=true; campus.add(trunk);
+    const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.95*s,1),leafMat);
+    crown.position.set(x,1.9*s,z); crown.castShadow=true; campus.add(crown);
+    sphere(.45*s,leafMat,x-.35*s,1.55*s,z+.2*s);
+  }
+  const lampMat = new THREE.MeshBasicMaterial({color:0xffd58c});
+  for(const x of [-5.5,-3.2,3.2,5.5]){
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.06,1.8,8),gold);
+    pole.position.set(x,.9,5.1); campus.add(pole);
+    sphere(.16,lampMat,x,1.85,5.1);
+    const glow=new THREE.PointLight(0xffc878,2.2,5); glow.position.set(x,1.9,5.1); campus.add(glow);
+  }
+
+  // Floating atmospheric particles.
+  const dust = new THREE.Group(); scene.add(dust);
+  for(let i=0;i<90;i++){
+    const dot=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.035,7,6),
+      new THREE.MeshBasicMaterial({color:i%3===0?0xffd18a:0xa8d9ff,transparent:true,opacity:.55}));
+    dot.position.set((Math.random()-.5)*38,Math.random()*13-1,(Math.random()-.5)*30);
+    dust.add(dot);
+  }
+
+  const resize=()=>{
+    const w=Math.max(1,canvas.clientWidth||600),h=Math.max(1,canvas.clientHeight||400);
+    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+  };
+  if('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener('resize',resize);
+  resize();
+
+  let pointerX=0;
+  canvas.addEventListener('pointermove',e=>{
+    const r=canvas.getBoundingClientRect();
+    pointerX=((e.clientX-r.left)/r.width-.5);
+  },{passive:true});
+
   const clock=new THREE.Clock();
-  function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();campus.rotation.y=Math.sin(t*.22)*.09+pointerX;campus.rotation.x=Math.sin(t*.18)*.025-pointerY;particles.rotation.y=t*.025;camera.lookAt(0,1.1,0);renderer.render(scene,camera);}
+  function animate(){
+    requestAnimationFrame(animate);
+    const t=clock.getElapsedTime();
+    campus.rotation.y=Math.sin(t*.16)*.035+pointerX*.025;
+    dust.rotation.y=t*.008;
+    camera.position.x=15+Math.sin(t*.12)*.75;
+    camera.position.y=11+Math.sin(t*.2)*.22;
+    camera.lookAt(0,2.0,-1.1);
+    renderer.render(scene,camera);
+  }
   animate();
 }
