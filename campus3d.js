@@ -82,6 +82,21 @@ if (canvas) {
     }
   }
 
+  // Main entrance identity plaque with Sigma Institute lettering.
+  const signCanvas=document.createElement('canvas');
+  signCanvas.width=1200; signCanvas.height=240;
+  const signCtx=signCanvas.getContext('2d');
+  signCtx.fillStyle='#071a3a'; signCtx.fillRect(0,0,1200,240);
+  signCtx.strokeStyle='#d4af37'; signCtx.lineWidth=8; signCtx.strokeRect(10,10,1180,220);
+  signCtx.textAlign='center'; signCtx.fillStyle='#f3d58a';
+  signCtx.font='700 76px Georgia, serif'; signCtx.fillText('SIGMA',600,108);
+  signCtx.font='600 35px Arial, sans-serif'; signCtx.fillText('INSTITUTE OF EDUCATION',600,166);
+  const signTexture=new THREE.CanvasTexture(signCanvas);
+  signTexture.colorSpace=THREE.SRGBColorSpace;
+  const signMaterial=new THREE.MeshStandardMaterial({map:signTexture,metalness:.22,roughness:.42});
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(3.85,.78),signMaterial);
+  sign.position.set(0,6.7,2.43); campus.add(sign);
+
   // Roofline details, entrance stairs and pillars.
   for(let i=0;i<7;i++) box(2.9-i*.3,.13,.48,stone,0,.12+i*.12,3.0+i*.28);
   for(const x of [-1.55,1.55]){
