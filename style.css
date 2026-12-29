@@ -44,3 +44,11 @@
 .hero-visual #campus3d,.hero-visual #campusFallback{display:none!important}
 .hero-visual .campus-label{z-index:5}
 .hero-visual .visual-coordinates{z-index:5}
+
+
+/* Activate actual Three.js 3D campus; hide temporary SVG/2D placeholder. */
+.hero-visual .campus-static-art{display:none!important}
+.hero-visual #campus3d{display:block!important;position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.hero-visual #campusFallback{display:none!important}
+.hero-visual .visual-glow,.hero-visual .visual-ring{z-index:0}
+.hero-visual .campus-label,.hero-visual .visual-coordinates{z-index:4}
