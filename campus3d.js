@@ -1,5 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
+(async()=>{ try { const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 const canvas = document.querySelector('#campus3d');
 if (canvas) {
   const scene = new THREE.Scene();
@@ -215,3 +214,61 @@ if (canvas) {
   }
   animate();
 }
+
+
+} catch (error) {
+  console.error('Sigma 3D campus could not start; showing lightweight campus illustration.', error);
+  const canvas = document.querySelector('#campus3d');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const draw = () => {
+        const w = Math.max(320, canvas.clientWidth || 600);
+        const h = Math.max(240, canvas.clientHeight || 400);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        const sky=ctx.createLinearGradient(0,0,0,h);
+        sky.addColorStop(0,'#174b7b'); sky.addColorStop(1,'#071a3a');
+        ctx.fillStyle=sky; ctx.fillRect(0,0,w,h);
+        const poly=(pts,fill,stroke)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}};
+        const cx=w*.51, base=h*.73, sx=Math.min(w/650,1), sy=Math.min(h/390,1);
+        // Campus grounds and approach road
+        poly([[w*.08,base],[cx,base-h*.12],[w*.94,base],[cx,h*.96]],'#294b59');
+        poly([[cx-w*.09,base],[cx+w*.09,base],[cx+w*.025,h],[cx-w*.025,h]],'#b9b8aa');
+        // Main academic building with visible side and roof planes
+        const bw= Math.min(w*.46,300), bh=h*.34, bx=cx-bw/2, by=base-bh;
+        poly([[bx,by],[bx+bw*.13,by-bh*.12],[bx+bw,by-bh*.12],[bx+bw,by]],'#47789a','#d4af37');
+        poly([[bx+bw,by],[bx+bw+bw*.13,by-bh*.12],[bx+bw+bw*.13,base-bh*.12],[bx+bw,base]],'#102d55','#d4af37');
+        poly([[bx,by],[bx+bw,by],[bx+bw,base],[bx,base]],'#173d68','#d4af37');
+        // Windows
+        for(let r=0;r<3;r++) for(let c=0;c<7;c++){
+          const x=bx+12+c*(bw-28)/7, y=by+14+r*(bh-24)/3;
+          ctx.fillStyle=(r+c)%3===0?'#b9e5f5':'#3f83a8';ctx.fillRect(x,y,(bw-45)/9,Math.max(10,bh*.12));
+          ctx.strokeStyle='#d4af37';ctx.strokeRect(x,y,(bw-45)/9,Math.max(10,bh*.12));
+        }
+        // Central glass entrance
+        ctx.fillStyle='#9bd9ed';ctx.fillRect(cx-bw*.09,by+bh*.43,bw*.18,bh*.57);
+        ctx.strokeStyle='#e4bd65';ctx.lineWidth=3;ctx.strokeRect(cx-bw*.09,by+bh*.43,bw*.18,bh*.57);
+        // Gate piers and lintel
+        const gy=base+h*.015, gh=h*.19;
+        ctx.fillStyle='#d4dbe0';ctx.fillRect(w*.12,gy-gh,w*.035,gh);ctx.fillRect(w*.845,gy-gh,w*.035,gh);
+        ctx.fillStyle='#071a3a';ctx.fillRect(w*.12,gy-gh,w*.76,h*.055);
+        ctx.strokeStyle='#d4af37';ctx.lineWidth=2;ctx.strokeRect(w*.12,gy-gh,w*.76,h*.055);
+        ctx.fillStyle='#f5d88d';ctx.font='bold '+Math.max(10,w*.021)+'px Arial';ctx.textAlign='center';
+        ctx.fillText('SIGMA INSTITUTE OF EDUCATION',cx,gy-gh+h*.037);
+        // Trees
+        for(const x of [w*.08,w*.22,w*.77,w*.92]){
+          ctx.fillStyle='#704b32';ctx.fillRect(x-3,base-h*.16,6,h*.16);
+          ctx.fillStyle='#26785d';ctx.beginPath();ctx.arc(x,base-h*.18,h*.055,0,Math.PI*2);ctx.fill();
+        }
+        ctx.fillStyle='#f2d58b';ctx.font='600 10px Arial';ctx.textAlign='left';
+        ctx.fillText('SIGMA CAMPUS · MADHOGARH',16,22);
+      };
+      draw();
+      if ('ResizeObserver' in window) new ResizeObserver(draw).observe(canvas);
+      else window.addEventListener('resize',draw);
+    }
+  }
+}
+})();
