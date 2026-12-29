@@ -36,3 +36,11 @@
 
 /* Independent visual fallback stays visible if mobile WebGL or CDN modules fail. */
 .hero-visual{position:relative}.hero-visual #campusFallback{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:none}.hero-visual #campus3d{z-index:1}
+
+
+/* Guaranteed visible hero campus artwork (does not rely on JavaScript, WebGL or CDN). */
+.hero-visual .campus-static-art{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;overflow:hidden;border-radius:2px}
+.hero-visual .campus-static-art svg{display:block;width:100%;height:100%;object-fit:contain}
+.hero-visual #campus3d,.hero-visual #campusFallback{display:none!important}
+.hero-visual .campus-label{z-index:5}
+.hero-visual .visual-coordinates{z-index:5}
