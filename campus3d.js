@@ -106,6 +106,9 @@ if (canvas) {
     cap.position.set(x,3.25,2.42); campus.add(cap);
   }
 
+  // Shared landscape materials are declared before the gate shrubs use them.
+  const trunkMat=material(0x63432f), leafMat=material(0x28765f,.05,.85);
+
   // Monumental front entrance gate, with architectural piers and a lit identity band.
   const gate = new THREE.Group(); campus.add(gate);
   const gateStone = material(0xb9c4ce,.18,.48);
@@ -158,7 +161,6 @@ if (canvas) {
   sunDisc.position.set(-15,10,-27); scene.add(sunDisc);
 
   // Landscaped trees, shrubs and glowing path lights.
-  const trunkMat=material(0x63432f), leafMat=material(0x28765f,.05,.85);
   for(const [x,z,s] of [[-15,4,1.1],[-12,8,.85],[-9,7,.8],[-5,9,.9],[5,9,.9],[9,7,.8],[12,8,.9],[15,4,1.1],[-15,-5,.8],[15,-5,.8]]){
     const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13*s,.2*s,1.6*s,9),trunkMat);
     trunk.position.set(x,.75*s,z); trunk.castShadow=true; campus.add(trunk);
