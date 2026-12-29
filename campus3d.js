@@ -8,9 +8,10 @@ if (canvas) {
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 180);
   camera.position.set(21, 14, 27);
 
-  const renderer = new THREE.WebGLRenderer({canvas, alpha:false, antialias:true, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
-  renderer.shadowMap.enabled = true;
+  const isMobile = window.matchMedia('(max-width: 800px), (pointer: coarse)').matches;
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:false, antialias:!isMobile, powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.35));
+  renderer.shadowMap.enabled = !isMobile;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -20,8 +21,8 @@ if (canvas) {
   scene.add(new THREE.HemisphereLight(0xb8d9ff, 0x17213a, 1.65));
   const sun = new THREE.DirectionalLight(0xffc987, 4.1);
   sun.position.set(-13, 18, 9);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(1536,1536);
+  sun.castShadow = !isMobile;
+  sun.shadow.mapSize.set(isMobile ? 512 : 1024, isMobile ? 512 : 1024);
   sun.shadow.camera.left = -22; sun.shadow.camera.right = 22;
   sun.shadow.camera.top = 22; sun.shadow.camera.bottom = -22;
   sun.shadow.bias = -0.00025;
@@ -44,7 +45,7 @@ if (canvas) {
   const campus = new THREE.Group(); scene.add(campus);
   const box = (w,h,d,mat,x,y,z,parent=campus) => {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
-    mesh.position.set(x,y,z); mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
+    mesh.position.set(x,y,z); mesh.castShadow=!isMobile; mesh.receiveShadow=!isMobile; parent.add(mesh); return mesh;
   };
   const sphere = (r,mat,x,y,z,parent=campus) => {
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(r,20,14),mat);
@@ -177,7 +178,7 @@ if (canvas) {
 
   // Floating atmospheric particles.
   const dust = new THREE.Group(); scene.add(dust);
-  for(let i=0;i<90;i++){
+  for(let i=0;i<(isMobile?18:55);i++){
     const dot=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.035,7,6),
       new THREE.MeshBasicMaterial({color:i%3===0?0xffd18a:0xa8d9ff,transparent:true,opacity:.55}));
     dot.position.set((Math.random()-.5)*38,Math.random()*13-1,(Math.random()-.5)*30);
@@ -199,8 +200,11 @@ if (canvas) {
   },{passive:true});
 
   const clock=new THREE.Clock();
-  function animate(){
+  let lastFrame=0;
+  function animate(now){
     requestAnimationFrame(animate);
+    if(isMobile && now-lastFrame<33) return;
+    lastFrame=now;
     const t=clock.getElapsedTime();
     campus.rotation.y=Math.sin(t*.16)*.035+pointerX*.025;
     dust.rotation.y=t*.008;
