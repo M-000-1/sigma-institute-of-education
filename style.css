@@ -31,3 +31,17 @@
 .faq-grid summary{cursor:pointer;color:#f7f3e9;font:600 15px var(--serif)}
 .faq-grid details p{font-size:11px;line-height:1.7;color:var(--muted);margin:12px 0 0}
 @media(max-width:680px){.scholarship-grid{grid-template-columns:1fr;gap:25px}.scholarship-panel{padding:17px}.faq-grid{grid-template-columns:1fr}}
+
+/* Motivational welcome section */
+.motivation{position:relative;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(28,75,125,.55),transparent 65%),linear-gradient(135deg,#07172f,#0d2b4c);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.motivation-inner{max-width:940px;margin:0 auto}
+.motivation-kicker{font-size:9px;letter-spacing:3px;color:var(--gold);font-weight:700;margin:0 0 22px}
+.motivation h2{font-size:clamp(32px,4.4vw,52px);line-height:1.2}
+.motivation-hindi{font-size:14px;color:#e0e7ef;margin:22px 0 36px;line-height:1.8}
+.motivation-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 34px;text-align:left}
+.motivation-points>div{padding:19px 17px;border:1px solid var(--line);background:rgba(3,15,33,.38)}
+.motivation-points span{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;margin-bottom:14px}
+.motivation-points b,.motivation-points small{display:block}
+.motivation-points b{font:600 15px var(--serif);color:#fff}
+.motivation-points small{font-size:10px;color:var(--muted);margin-top:8px}
+@media(max-width:680px){.motivation{padding:58px 6%}.motivation h2{font-size:34px}.motivation-hindi{font-size:12px}.motivation-points{grid-template-columns:1fr;gap:9px}.motivation-points>div{padding:15px}.motivation-points span{margin-bottom:8px}}
