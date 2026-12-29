@@ -79,3 +79,30 @@
   .hero, .intro-section, .courses-section, .campus-section, .admission-section,
   .contact-section, .site-header, .enquiry-form { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
 }
+
+/* Extra Android stability: keep scrolling and painting lightweight. */
+@media (max-width: 800px), (pointer: coarse) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .site-header {
+    position: relative;
+    top: auto;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .hero, .intro-section, .courses-section, .campus-section,
+  .admission-section, .contact-section, .enquiry-form {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .course-card, .campus-feature, .enquiry-form {
+    transform: none !important;
+  }
+  .hero-visual { contain: layout paint; }
+}
