@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       nav.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
       menuButton.textContent = '☰';
     }));
   }
@@ -41,16 +42,21 @@ document.addEventListener('DOMContentLoaded', () => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
-    const subject = encodeURIComponent('Admission enquiry - Sigma Institute of Education');
-    const body = encodeURIComponent(
-      'Admission enquiry for session 2027-28\n\n' +
-      'Student name: ' + data.get('student') + '\n' +
-      'Mobile: ' + data.get('mobile') + '\n' +
-      'Course: ' + data.get('course') + '\n' +
-      'Question: ' + (data.get('message') || 'Not provided') + '\n\n' +
-      'Please contact me with admission information.'
-    );
-    if (status) status.textContent = 'Opening your email app with the enquiry details…';
+    const fields = [
+      ['Student name', data.get('student')],
+      ['Father name', data.get('father')],
+      ['Mobile', data.get('mobile')],
+      ['Email', data.get('email')],
+      ['Qualification', data.get('qualification')],
+      ['Course', data.get('course')],
+      ['Address', data.get('address')],
+      ['Question', data.get('message') || 'Not provided']
+    ];
+    const subject = encodeURIComponent('Admission enquiry - Sigma Institute of Education - 2027-28');
+    const body = encodeURIComponent('Admission enquiry for session 2027-28\n\n' +
+      fields.map(([label,value]) => label + ': ' + (value || 'Not provided')).join('\n') +
+      '\n\nPlease contact me with admission information.');
+    if (status) status.textContent = 'Your email app is opening. Review the details and press Send there.';
     window.location.href = 'mailto:Sigmainstituteofeducation@gmail.com?subject=' + subject + '&body=' + body;
   });
 });
