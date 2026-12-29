@@ -7,7 +7,7 @@ if (canvas) {
   scene.fog = new THREE.FogExp2(0x293b60, 0.012);
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 180);
-  camera.position.set(15, 11, 20);
+  camera.position.set(21, 14, 27);
 
   const renderer = new THREE.WebGLRenderer({canvas, alpha:false, antialias:true, powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
@@ -104,6 +104,39 @@ if (canvas) {
     pillar.position.set(x,1.65,2.42); pillar.castShadow=true; campus.add(pillar);
     const cap = new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.16,16),gold);
     cap.position.set(x,3.25,2.42); campus.add(cap);
+  }
+
+  // Monumental front entrance gate, with architectural piers and a lit identity band.
+  const gate = new THREE.Group(); campus.add(gate);
+  const gateStone = material(0xb9c4ce,.18,.48);
+  const gateDark = material(0x071a3a,.42,.3);
+  for (const gx of [-10.5,10.5]) {
+    box(1.05,4.5,1.05,gateStone,gx,2.05,10.1,gate);
+    box(1.35,.32,1.35,gold,gx,4.35,10.1,gate);
+    box(1.45,.22,1.45,gateDark,gx,4.58,10.1,gate);
+  }
+  box(22,.65,1.15,gateDark,0,4.25,10.1,gate);
+  box(21.7,.1,1.2,gold,0,4.62,10.1,gate);
+  const gateCanvas=document.createElement('canvas');
+  gateCanvas.width=1400; gateCanvas.height=220;
+  const gateCtx=gateCanvas.getContext('2d');
+  gateCtx.fillStyle='#071a3a'; gateCtx.fillRect(0,0,1400,220);
+  gateCtx.strokeStyle='#d4af37'; gateCtx.lineWidth=7; gateCtx.strokeRect(8,8,1384,204);
+  gateCtx.textAlign='center'; gateCtx.fillStyle='#f3d58a';
+  gateCtx.font='700 70px Georgia,serif'; gateCtx.fillText('SIGMA INSTITUTE OF EDUCATION',700,140);
+  const gateTexture=new THREE.CanvasTexture(gateCanvas); gateTexture.colorSpace=THREE.SRGBColorSpace;
+  const gateSign=new THREE.Mesh(new THREE.PlaneGeometry(8.6,1.35),new THREE.MeshStandardMaterial({map:gateTexture,metalness:.25,roughness:.38}));
+  gateSign.position.set(0,4.25,10.72); gate.add(gateSign);
+  // Forecourt approach and landscaped entrance islands.
+  box(5.8,.08,8.2,material(0x9aaab6,.08,.8),0,-.005,7.2,gate);
+  for (const gx of [-7.8,7.8]) {
+    const island=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.35,.24,24),material(0x315d50,.02,.95));
+    island.position.set(gx,.08,8.4); gate.add(island);
+    for(let k=0;k<5;k++){
+      const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(.35,1),leafMat);
+      shrub.position.set(gx+(Math.random()-.5)*1.4,.45,8.4+(Math.random()-.5)*1.2);
+      gate.add(shrub);
+    }
   }
 
   // Two smaller campus buildings in the distance add scale and depth.
