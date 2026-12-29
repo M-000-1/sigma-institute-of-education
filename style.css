@@ -65,3 +65,17 @@
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Mobile performance mode: use the already-embedded lightweight campus artwork. */
+@media (max-width: 800px), (pointer: coarse) {
+  .hero-visual .campus-static-art { display:block!important; }
+  .hero-visual #campus3d,
+  .hero-visual #campusFallback { display:none!important; }
+  .hero-visual .visual-glow,
+  .hero-visual .visual-ring { display:none!important; }
+  .hero-visual { contain:layout paint; }
+  .hero-visual .campus-label { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+  .hero, .intro-section, .courses-section, .campus-section, .admission-section,
+  .contact-section, .site-header, .enquiry-form { backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+}
