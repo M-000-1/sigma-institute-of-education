@@ -52,3 +52,16 @@
 .hero-visual #campusFallback{display:none!important}
 .hero-visual .visual-glow,.hero-visual .visual-ring{z-index:0}
 .hero-visual .campus-label,.hero-visual .visual-coordinates{z-index:4}
+
+
+/* Android performance tuning: avoid expensive blur and backdrop compositing. */
+@media (max-width: 800px), (pointer: coarse) {
+  .visual-glow{filter:none!important;opacity:.12!important}
+  .campus-label,.site-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .hero-visual canvas{image-rendering:auto}
+  .hero{background:linear-gradient(135deg,#071a3a,#0b2b55)}
+  .visual-ring{opacity:.55}
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
