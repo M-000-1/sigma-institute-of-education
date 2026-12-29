@@ -203,9 +203,12 @@ if (canvas) {
     const t=clock.getElapsedTime();
     campus.rotation.y=Math.sin(t*.16)*.035+pointerX*.025;
     dust.rotation.y=t*.008;
-    camera.position.x=15+Math.sin(t*.12)*.75;
-    camera.position.y=11+Math.sin(t*.2)*.22;
-    camera.lookAt(0,2.0,-1.1);
+    const intro = Math.min(1, t / 4.5);
+    const ease = 1 - Math.pow(1 - intro, 3);
+    camera.position.x = 21 - 6 * ease + Math.sin(t*.12)*.45;
+    camera.position.y = 14 - 3 * ease + Math.sin(t*.2)*.16;
+    camera.position.z = 27 - 5 * ease;
+    camera.lookAt(0,2.1,1.1);
     renderer.render(scene,camera);
   }
   animate();
