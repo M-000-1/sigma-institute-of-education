@@ -151,6 +151,12 @@
 </main>
 <footer><a class="footer-brand" href="#home">Σ SIGMA</a><span>© <span id="year"></span> Sigma Institute of Education · Madhogarh, Jalaun</span><a href="#home">BACK TO TOP ↑</a></footer>
 <script src="script.js"></script>
-<script type="module" src="campus3d.js"></script>
+<script type="module">
+  // Load the heavy WebGL campus only on devices with a fine pointer and wider screens.
+  // On phones, keep the lightweight embedded campus artwork visible for faster loading.
+  if (!window.matchMedia('(max-width: 800px), (pointer: coarse)').matches) {
+    import('./campus3d.js').catch(error => console.error('Campus 3D could not load:', error));
+  }
+</script>
 </body>
 </html>
