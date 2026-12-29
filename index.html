@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071a3a">
-<meta name="description" content="Sigma Institute of Education, Madhogarh, Jalaun, Uttar Pradesh. Explore academic programmes and enquire about admissions for 2027–28.">
+<meta name="color-scheme" content="dark"><meta name="description" content="Sigma Institute of Education, Madhogarh, Jalaun, Uttar Pradesh. Explore academic programmes and enquire about admissions for 2027–28.">
 <title>Sigma Institute of Education | Madhogarh, Jalaun</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   <a class="brand" href="#home" aria-label="Sigma Institute home"><span class="brand-mark">Σ</span><span><b>SIGMA</b><small>INSTITUTE OF EDUCATION</small></span></a>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
   <nav aria-label="Main navigation">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#campus">Campus</a><a href="#courses">Courses</a><a href="#admission">Admission</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#campus">Campus</a><a href="#courses">Courses</a><a href="#admission">Admission</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
   </nav>
   <a class="header-cta" href="#admission">Enquire Now <span>↗</span></a>
 </header>
@@ -66,7 +66,13 @@
 
 <section class="campus-section">
   <div class="section-kicker">03 — CAMPUS EXPERIENCE</div>
-  <div class="campus-content"><div><h2>A place to<br><em>look ahead.</em></h2><p>Explore the interactive 3D campus illustration. Move your pointer across the scene on desktop to gently change the viewing angle.</p><a class="under-link" href="#contact">Ask about the institute <span>↗</span></a></div><div class="campus-feature"><span>3D</span><b>INTERACTIVE CAMPUS VIEW</b><small>Optimized for desktop and mobile browsers</small></div></div>
+  <div class="campus-content"><div><h2>A place to<br><em>look ahead.</em></h2><p>Explore the interactive 3D campus illustration. Move your pointer across the scene on desktop to gently change the viewing angle.</p><a class="under-link" href="#contact">Ask about the institute <span>↗</span></a></div><div class="campus-feature"><span>3D</span><b>INTERACTIVE CAMPUS VIEW</b><small>Conceptual architectural visualization, not a verified photograph of the physical campus.</small></div></div>
+  <div class="facility-grid" aria-label="Academic spaces">
+    <article class="facility-card"><span>01</span><b>LIBRARY</b><p>Ask the institute about library access and available learning resources.</p></article>
+    <article class="facility-card"><span>02</span><b>COMPUTER LEARNING</b><p>Contact the institute for details of computer courses and practical facilities.</p></article>
+    <article class="facility-card"><span>03</span><b>SCIENCE LEARNING</b><p>Confirm programme-specific laboratory facilities and availability before applying.</p></article>
+    <article class="facility-card"><span>04</span><b>CLASSROOMS</b><p>Request current details about teaching spaces and course arrangements.</p></article>
+  </div>
 </section>
 
 <section class="admission-section" id="admission">
@@ -74,15 +80,28 @@
   <p class="admission-overline">SESSION 2027–28</p><h2>Your next chapter<br><em>starts here.</em></h2><p>Send an enquiry to the institute. Please confirm course availability and admission requirements with the institute team.</p>
   <form class="enquiry-form" id="enquiryForm">
     <label>Student name<input name="student" autocomplete="name" required placeholder="Enter student name"></label>
+    <label>Father’s name<input name="father" autocomplete="off" placeholder="Enter father’s name"></label>
     <label>Mobile number<input name="mobile" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{8,18}" required placeholder="Enter mobile number"></label>
+    <label>Email address<input name="email" type="email" autocomplete="email" placeholder="Enter email address"></label>
+    <label>Highest qualification<input name="qualification" placeholder="Enter qualification"></label>
     <label>Course of interest<select name="course" required><option value="">Select a course</option><option>BA</option><option>BTC</option><option>B.Sc</option><option>LLB</option><option>B.Tech</option><option>B.Ed</option><option>ITI</option><option>Polytechnic</option><option>Computer Courses</option><option>Other / Need guidance</option></select></label>
+    <label class="wide-field">Address<input name="address" autocomplete="street-address" placeholder="Village / town, district"></label>
     <label class="wide-field">Your question<textarea name="message" rows="3" placeholder="Write your question (optional)"></textarea></label>
-    <button class="btn btn-gold submit-btn" type="submit">Prepare Enquiry Email <span>↗</span></button>
-    <p class="form-note">Submitting opens your email app with the enquiry details. No information is stored on this website.</p>
+    <button class="btn btn-gold submit-btn" type="submit">Prepare Admission Enquiry <span>↗</span></button>
+    <p class="form-note">Submitting opens your email app with the enquiry details. This static website does not store applications online.</p>
     <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
   </form>
 </section>
 
+<section class="faq-section" id="faq">
+  <div class="section-kicker">05 — QUICK INFORMATION</div>
+  <h2>Before you <em>enquire.</em></h2>
+  <div class="faq-grid">
+    <details><summary>Are all listed courses currently available?</summary><p>Please call the institute to confirm current availability for the 2027–28 session.</p></details>
+    <details><summary>Where can I check eligibility and duration?</summary><p>Eligibility, duration, fees and admission requirements should be confirmed directly with the institute.</p></details>
+    <details><summary>Does this form submit an online application?</summary><p>No. It prepares an email in your device’s email app. Your enquiry is not saved to a website database.</p></details>
+  </div>
+</section>
 <section class="contact-section" id="contact">
   <div class="section-kicker">05 — CONTACT SIGMA</div><div class="contact-grid"><div><h2>We’re here to<br><em>help you connect.</em></h2><p>For admission questions and institute information, contact either of the listed representatives.</p><a class="email-link" href="mailto:Sigmainstituteofeducation@gmail.com">Send an email ↗</a></div>
   <div class="contact-details">
@@ -93,7 +112,7 @@
   </div></div>
 </section>
 </main>
-<footer><a class="footer-brand" href="#home">Σ SIGMA</a><span>© <span id="year"></span> Sigma Institute of Education · Madhogarh</span><a href="#home">BACK TO TOP ↑</a></footer>
+<footer><a class="footer-brand" href="#home">Σ SIGMA</a><span>© <span id="year"></span> Sigma Institute of Education · Madhogarh, Jalaun</span><a href="#home">BACK TO TOP ↑</a></footer>
 <script src="script.js"></script>
 <script type="module" src="campus3d.js"></script>
 </body>
