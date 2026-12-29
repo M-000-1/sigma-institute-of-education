@@ -12,3 +12,22 @@
 @media(max-width:680px){.topline{padding:8px 4%;font-size:7px;letter-spacing:.6px;gap:6px}.topline span:first-child{display:none}.topline span:nth-child(2){margin-right:auto}.header{height:auto;min-height:70px;display:grid;grid-template-columns:1fr auto auto;gap:9px;padding:10px 5%}.brand-symbol{font-size:34px}.brand b{font-size:17px}.brand small{font-size:7px}.menu-toggle{display:block}.header-btn{padding:10px;font-size:9px}.nav{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;align-items:stretch;gap:0;padding:7px 0}.nav.open{display:flex}.nav a{padding:11px 4px;border-top:1px solid rgba(255,255,255,.08);font-size:12px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:38px 6% 70px;gap:30px}.hero h1{font-size:43px}.hero-desc{font-size:12px}.hero-photo{height:290px;box-shadow:8px 8px 0 rgba(212,175,55,.08)}.photo-caption{left:15px;bottom:15px}.photo-caption b{font-size:17px}.hero-bottom{left:6%;right:6%;font-size:7px}.section{padding:65px 6%}.intro-grid,.campus-grid,.admission,.contact-grid{grid-template-columns:1fr;gap:23px}.intro-grid{margin-top:25px}.promise-row{gap:12px;margin-top:40px}.promise-row div{grid-template-columns:20px 1fr}.promise-row b{font-size:13px}.promise-row small{font-size:9px;line-height:1.5}.section-title{align-items:start}.side-note{font-size:7px}.course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.course-card{height:165px}.course-card b{font-size:23px}.course-card small{font-size:7px;letter-spacing:.7px}.campus-image{height:250px}.facility-grid{grid-template-columns:repeat(2,1fr);gap:9px}.facility-grid article{padding:15px;min-height:130px}.facility-grid b{font-size:13px;margin-top:17px}.facility-grid p{font-size:9px}.admission-image{height:250px}.admission-copy{grid-row:1}.admission-image{grid-row:2}.enquiry-form{grid-template-columns:1fr;padding:17px}.full,.form-note,.form-status{grid-column:1}.submit{width:100%}.contact-list{gap:18px 12px}.contact-list b{font-size:13px}footer{flex-wrap:wrap;font-size:8px}footer span{order:3;width:100%}}
 @media(max-width:360px){.hero h1{font-size:37px}.course-card{height:145px}.course-card b{font-size:20px}.contact-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Scholarship information and FAQ sections */
+.scholarship{background:linear-gradient(120deg,#0b2444,#07172f)}
+.scholarship-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:8%;align-items:center;margin-top:30px}
+.scholarship-kicker{font-size:10px;letter-spacing:3px;color:var(--gold);margin:0 0 14px}
+.scholarship-grid .body-copy{max-width:470px;margin:20px 0 25px}
+.scholarship-panel{padding:26px;background:rgba(3,15,33,.55);border:1px solid var(--line)}
+.scholarship-feature{display:flex;gap:17px;padding:17px 0;border-bottom:1px solid var(--line)}
+.scholarship-feature>span{color:var(--gold);font-size:11px}
+.scholarship-feature b{font:600 16px var(--serif);letter-spacing:.5px}
+.scholarship-feature p{font-size:11px;line-height:1.7;color:var(--muted);margin:7px 0 0}
+.scholarship-note{font-size:10px;line-height:1.7;color:#e1c982;margin:18px 0 0}
+.faq{background:#06152d}
+.faq h2{margin:25px 0 30px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faq-grid details{padding:19px 20px;background:#0b2849;border:1px solid var(--line)}
+.faq-grid summary{cursor:pointer;color:#f7f3e9;font:600 15px var(--serif)}
+.faq-grid details p{font-size:11px;line-height:1.7;color:var(--muted);margin:12px 0 0}
+@media(max-width:680px){.scholarship-grid{grid-template-columns:1fr;gap:25px}.scholarship-panel{padding:17px}.faq-grid{grid-template-columns:1fr}}
