@@ -11,3 +11,25 @@
 @media(max-width:900px){.site-header{padding:12px 5%;height:auto;min-height:76px;flex-wrap:wrap}.site-header nav{order:3;width:100%;overflow-x:auto;gap:19px;padding:9px 0 3px}.site-header nav a{white-space:nowrap}.hero{grid-template-columns:1fr;padding:55px 7% 75px;gap:10px}.hero-visual{height:410px;grid-row:1}.hero-copy{grid-row:2}.hero-bottom{left:7%;right:7%}.intro-section,.courses-section,.contact-section,.campus-section{padding:75px 7%}.section-heading{display:block}.section-heading p{margin-top:17px}}
 @media(max-width:560px){.announcement{font-size:8px;gap:8px;letter-spacing:.6px}.site-header{display:grid;grid-template-columns:1fr auto auto;gap:10px}.brand b{font-size:16px}.brand small{font-size:7px}.header-cta{padding:9px 10px;font-size:10px}.menu-toggle{display:block}.site-header nav{display:none;grid-column:1/-1;order:4;flex-direction:column;align-items:stretch;overflow:visible;padding:8px 0 12px}.site-header nav.open{display:flex}.site-header nav a{padding:8px 3px;border-bottom:1px solid rgba(255,255,255,.07)}.hero{padding-top:30px;min-height:auto}.hero-visual{height:300px}.hero-copy h1{font-size:42px}.hero-intro{font-size:13px}.hero-actions{gap:17px}.hero-session{margin-top:28px}.hero-location{font-size:8px;letter-spacing:1px}.intro-grid,.contact-grid,.campus-content{grid-template-columns:1fr;gap:25px}.intro-grid h2,.section-heading h2,.contact-grid h2,.campus-content h2{font-size:38px}.values-row{gap:12px;margin-top:45px}.values-row b{font-size:12px}.values-row span{font-size:9px;line-height:1.5}.course-grid{grid-template-columns:repeat(2,1fr);gap:10px}.course-card{min-height:145px;padding:17px}.course-card b{font-size:25px;margin-top:20px}.course-card small{font-size:7px;letter-spacing:.7px}.enquiry-form{grid-template-columns:1fr;padding:18px}.wide-field,.form-note,.form-status{grid-column:1}.submit-btn{width:100%}.admission-section{padding:75px 6%}footer{flex-wrap:wrap;font-size:9px}footer span{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Cinematic polish and additional responsive sections */
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.course-card{opacity:0;transform:translateY(18px)}
+.course-card.visible{opacity:1;transform:translateY(0);transition:opacity .55s ease,transform .55s ease,border-color .3s ease,background .3s ease}
+.facility-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.facility-card{padding:22px 18px;min-height:175px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(20,63,112,.72),rgba(3,15,34,.88))}
+.facility-card span{display:block;color:var(--gold);font-size:10px;letter-spacing:2px}
+.facility-card b{display:block;margin-top:26px;font:700 13px Manrope,sans-serif;letter-spacing:1px}
+.facility-card p{margin-top:9px;color:var(--muted);font-size:11px;line-height:1.7}
+.faq-section{padding:90px 9%;background:#061630}
+.faq-section h2{font:800 clamp(35px,4vw,52px) Manrope,sans-serif;margin:28px 0}
+.faq-section h2 em{font-style:normal;color:var(--gold)}
+.faq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.faq-grid details{padding:20px;border:1px solid var(--line);background:#0b2850}
+.faq-grid summary{cursor:pointer;color:#f6f7fb;font-weight:700;font-size:13px;line-height:1.6}
+.faq-grid details p{margin-top:13px;color:var(--muted);font-size:12px;line-height:1.7}
+.enquiry-form label{line-height:1.5}
+@media(max-width:760px){.facility-grid{grid-template-columns:repeat(2,1fr)}.faq-grid{grid-template-columns:1fr}.faq-section{padding:72px 7%}}
+@media(max-width:420px){.facility-grid{grid-template-columns:1fr}.facility-card{min-height:135px}.facility-card b{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.course-card{opacity:1;transform:none}}
